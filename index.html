@@ -678,7 +678,7 @@ const CFG = {
      "google" = the "Continue with Google" button. Needs a Google Cloud OAuth
                 client first (see AUTH_SETUP.md).
      Leave "magic" until the Google client exists; switching is one word. */
-  AUTH_MODE: "magic"
+  AUTH_MODE: "google"
 };
 const GS_MODE = () => !!(window.google && window.google.script && window.google.script.run);
 const HTTP_MODE = () => !!CFG.API && location.protocol !== "file:" && !!window.fetch;
@@ -845,10 +845,23 @@ function resetAll() { S = DEFAULT_STATE(); saveLocal(); render(); toast("Demo da
    Two ways in, one result: a signed JWT whose `email` claim the database reads
    via app.current_email(). The app never decides who you are; the database does. */
 
+let authError = "";   // set when Supabase hands back an error instead of a token
+
 // Turn a returned URL fragment (#access_token=...&refresh_token=...) into a session.
 function authFromHash() {
   const h = location.hash || "";
-  if (h.indexOf("access_token=") === -1) return null;
+  if (h.indexOf("access_token=") === -1) {
+    // Supabase reports provider errors in the fragment too (access_denied when
+    // someone closes the Google consent screen, or "provider is not enabled").
+    if (h.indexOf("error=") !== -1) {
+      const q = new URLSearchParams(h.replace(/^#/, ""));
+      const code = q.get("error") || "error";
+      const desc = (q.get("error_description") || "").replace(/\+/g, " ");
+      authError = code + (desc ? ": " + desc : "");
+      history.replaceState(null, "", location.pathname + location.search + "#signin");
+    }
+    return null;
+  }
   const q = new URLSearchParams(h.replace(/^#/, ""));
   const token = q.get("access_token");
   if (!token) return null;
@@ -2728,6 +2741,7 @@ function init() {
   if (R.page === "portal" && S.session?.role === "client") R.tab = R.tab || "overview";
   if (R.page === "admin" && S.session?.role === "admin") R.tab = R.tab || "overview";
   render();
+  if (authError) toast("Sign-in failed", authError, "warn", 9000);
   if (API_ON()) syncDown().then(() => {
     if (S.session) { R.page = guard(R.page) === R.page ? R.page : (S.session.role === "admin" ? "admin" : "portal"); R.tab = R.tab || "overview"; }
     render();
@@ -2737,5 +2751,5 @@ function init() {
 document.addEventListener("DOMContentLoaded", init);
 window.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (R.drawer) closeDrawer(); else if (R.menu) closeMenu(); });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63261132cb8497d',t:'MTc5NjEzMTEyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63261132cb8497d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a632d3b73ac2497d',t:'MTc5NjEzNTgxNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a632d3b73ac2497d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
