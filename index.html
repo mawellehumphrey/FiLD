@@ -193,11 +193,12 @@ footer .wordmark{color:var(--paper)}
 .pillar-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;position:relative;overflow:hidden;transition:.2s}
 .pillar-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 .pillar-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
-.pillar-card.fi::before{background:var(--purple)} .pillar-card.l::before{background:var(--sand)} .pillar-card.d::before{background:var(--purple)}
+.pillar-card.fi::before{background:var(--purple)} .pillar-card.l::before{background:var(--sand)} .pillar-card.d::before{background:var(--purple)} .pillar-card.s::before{background:#4C7A5A}
 .pillar-tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:14px;display:inline-block;padding:4px 10px;border-radius:99px}
 .fi .pillar-tag{color:#6A1FB0;background:var(--purple-wash)}
 .l .pillar-tag{color:#8A5A11;background:var(--sand-wash)}
 .d .pillar-tag{color:#6A1FB0;background:var(--purple-wash)}
+.s .pillar-tag{color:#2F5D3A;background:#EAF2EC}
 .pillar-card p{color:var(--body);font-size:14.5px;margin-top:10px}
 .pillar-card ul{margin:16px 0 0;padding-left:18px;color:var(--body);font-size:14px}
 .pillar-card li{margin-bottom:6px}
@@ -511,6 +512,66 @@ table.tbl tbody tr:hover{background:#FAF6FF}
 .dot-live{background:var(--purple)}
 .ref,.mono{font-variant-numeric:tabular-nums}
 table.tbl td.ref{white-space:nowrap}
+
+/* ---- Pillar navigation on the packages page ---- */
+.pillar-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 0}
+.pillar-tab{display:flex;gap:12px;align-items:center;text-align:left;padding:16px 18px;border:1px solid var(--line);
+  border-radius:14px;background:#fff;cursor:pointer;transition:.16s;font:inherit;color:inherit}
+.pillar-tab:hover{border-color:var(--purple-soft);transform:translateY(-1px)}
+.pillar-tab.on{border-color:var(--purple);background:var(--purple-wash);box-shadow:0 0 0 3px rgba(171,77,255,.10)}
+.pillar-tab .pillar-letter{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--purple-wash);color:var(--purple-deep);font-weight:700;font-size:13px;flex:none}
+.pillar-tab.on .pillar-letter{background:var(--purple);color:#fff}
+.pillar-tab b{display:block;font-size:15px;letter-spacing:-.02em}
+.pillar-tab em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.pillar-panel{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.pillar-head h3{font-size:22px;letter-spacing:-.03em}
+.pillar-head p{color:var(--body);font-size:14px;margin-top:4px;max-width:60ch}
+.pillar-note{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--paper-2);
+  font-size:13px;color:var(--body);line-height:1.55}
+
+
+/* ---- currency picker ---- */
+.cur-lead{display:block;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--body);font-weight:700;margin-bottom:5px;padding-left:1px}
+/* on the light page background the dark-header styling would disappear */
+.pub-cur{margin-top:20px}
+.pub-cur .cur-pick{display:inline-block}
+.pub-cur .cur-pick select{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.18);
+  border-radius:10px;padding:9px 13px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pub-cur .cur-pick select:focus{outline:2px solid var(--purple);outline-offset:2px}
+/* in the header the same component sits on black */
+.topbar .cur-pick select,.nav .cur-pick select{background:rgba(255,255,255,.08);color:#fff;
+  border:1px solid rgba(255,255,255,.22)}
+.topbar .cur-lead,.nav .cur-lead{color:var(--purple-soft)}
+@media(max-width:760px){.pub-cur .cur-pick select{width:100%}}
+.cur-pick{display:inline-block}
+.cur-pick select{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);
+  border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.cur-pick select:hover{border-color:var(--purple-soft)}
+.cur-pick select option{background:var(--ink);color:#fff}
+.cur-note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.quote .cur-note{color:#9C93AE}
+@media(max-width:760px){ .cur-pick{display:none} }
+.svc-group{margin-bottom:14px}
+.svc-group:last-child{margin-bottom:0}
+.svc-group-head{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--purple-deep);
+  font-weight:700;margin:10px 0 8px}
+.svc-list{margin-top:18px;border-top:1px solid var(--line)}
+.svc-row{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+  padding:14px 0;border-bottom:1px solid var(--line)}
+.svc-row b{font-size:14.5px;font-weight:640;display:block}
+.svc-row span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5;max-width:52ch}
+.pillar-price{text-align:right;flex:none;min-width:150px}
+.pillar-price>b{font-size:15px;font-variant-numeric:tabular-nums}
+.pillar-price>span{font-size:11.5px;color:var(--muted);margin-top:2px}
+.pillar-price>em{font-style:normal;font-size:12.5px;color:var(--purple-deep);font-weight:600}
+@media(max-width:1020px){ .pillar-tabs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:820px){
+  .pillar-tabs{grid-template-columns:1fr}
+  .svc-row{flex-direction:column;gap:6px}
+  .pillar-price{text-align:left;min-width:0}
+}
 .signin-card{border-top:3px solid var(--purple)}
 .gbtn:hover{border-color:var(--purple-soft);background:var(--purple-wash)}
 .toast.ok{border-left-color:var(--purple)}
@@ -678,16 +739,169 @@ const CFG = {
      "google" = the "Continue with Google" button. Needs a Google Cloud OAuth
                 client first (see AUTH_SETUP.md).
      Leave "magic" until the Google client exists; switching is one word. */
-  AUTH_MODE: "google"
+  AUTH_MODE: "google",
+
+  /* ---- Currency ----
+     Every price in the database is in UGX. That never changes — it is the
+     currency you invoice in. What visitors SEE can be converted to their own.
+     Rates come from open.er-api.com: free, no key, updated daily. */
+  BASE_CURRENCY: "UGX",
+  RATES_URL: "https://open.er-api.com/v6/latest/UGX"
 };
 const GS_MODE = () => !!(window.google && window.google.script && window.google.script.run);
 const HTTP_MODE = () => !!CFG.API && location.protocol !== "file:" && !!window.fetch;
 const PG_MODE = () => !!(CFG.PG_URL && CFG.PG_ANON_KEY && window.fetch && location.protocol !== "file:");
 const API_ON = () => GS_MODE() || HTTP_MODE() || PG_MODE();
 const BACKEND = () => GS_MODE() ? "apps-script" : PG_MODE() ? "postgres" : HTTP_MODE() ? "http" : "demo";
-const money = n => "UGX " + Math.round(Number(n) || 0).toLocaleString("en-GB");
-const money0 = n => Math.round(Number(n) || 0).toLocaleString("en-GB");
-const K = n => { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(Math.round(n)); };
+
+/* ============================ CURRENCY ============================
+   Model: UGX is the system of record. Everything is stored, invoiced and
+   paid in UGX. The selector only changes how numbers are DISPLAYED, which
+   is why the invoice screens still show the UGX figure underneath.
+
+   Rates are fetched once a day, cached for 12 hours, and fail silently back
+   to UGX if the network is unavailable. A visitor always sees a number. */
+
+const CURRENCY_PREFERRED = [
+  ["UGX","Ugandan Shilling","USh"], ["KES","Kenyan Shilling","KSh"],
+  ["TZS","Tanzanian Shilling","TSh"], ["RWF","Rwandan Franc","FRw"],
+  ["USD","US Dollar","$"], ["EUR","Euro","€"], ["GBP","British Pound","£"],
+  ["AED","UAE Dirham","AED"], ["ZAR","South African Rand","R"],
+  ["NGN","Nigerian Naira","₦"], ["INR","Indian Rupee","₹"], ["CAD","Canadian Dollar","C$"]
+];
+const REGION_TO_CURRENCY = {
+  UG:"UGX", KE:"KES", TZ:"TZS", RW:"RWF", BI:"BIF", SS:"SSP", CD:"CDF",
+  NG:"NGN", GH:"GHS", ZA:"ZAR", ZM:"ZMW", ZW:"USD", MW:"MWK", MZ:"MZN",
+  US:"USD", GB:"GBP", CA:"CAD", AE:"AED", SA:"SAR", QA:"QAR", IN:"INR",
+  CN:"CNY", JP:"JPY", AU:"AUD", CH:"CHF", TR:"TRY", BR:"BRL", PK:"PKR",
+  // euro area
+  DE:"EUR", FR:"EUR", IE:"EUR", IT:"EUR", ES:"EUR", NL:"EUR", BE:"EUR",
+  AT:"EUR", PT:"EUR", FI:"EUR", GR:"EUR", LU:"EUR", SK:"EUR", SI:"EUR",
+  EE:"EUR", LV:"EUR", LT:"EUR", CY:"EUR", MT:"EUR", HR:"EUR"
+};
+
+
+/* The three-character code and symbol of whatever the visitor is viewing in.
+   Every place that used to write "UGX" by hand now asks these instead, so a
+   converted figure can never end up labelled with the wrong currency. */
+function curCode()   { return S.currency || CFG.BASE_CURRENCY; }
+function curSymbol() { return currencySymbol(curCode()); }
+/* Only prefix a symbol when it isn't already obvious from the code beside it. */
+function curSymbolPrefix() { return curCode() === CFG.BASE_CURRENCY ? "" : curSymbol() + " "; }
+function currencySymbol(code) {
+  const hit = CURRENCY_PREFERRED.find(c => c[0] === code);
+  return hit ? hit[2] : code;
+}
+/* 1 UGX = rates[code]. Multiply to convert, never divide. */
+function rateFor(code) {
+  if (!code || code === CFG.BASE_CURRENCY) return 1;
+  const r = (S.rates && S.rates[code]);
+  return r && r > 0 ? r : null;
+}
+function convert(ugx) {
+  const code = S.currency || CFG.BASE_CURRENCY;
+  const r = rateFor(code);
+  if (r == null) return null;
+  return Number(ugx || 0) * r;
+}
+/* Format an amount that is already in the display currency. */
+function fmtAmount(amount, code) {
+  const n = Math.round(Number(amount) || 0);
+  return currencySymbol(code) + " " + n.toLocaleString("en-GB");
+}
+/* The one to use everywhere: takes a UGX figure, renders it in whatever the
+   visitor picked. Falls back to UGX if rates haven't arrived. */
+function moneyDisplay(ugx) {
+  const code = S.currency || CFG.BASE_CURRENCY;
+  if (code === CFG.BASE_CURRENCY) return fmtAmount(ugx, "UGX");
+  const v = convert(ugx);
+  if (v == null) return fmtAmount(ugx, "UGX");
+  return fmtAmount(v, code);
+}
+function moneyDisplay0(ugx) {   // no symbol, for tight tables
+  const code = S.currency || CFG.BASE_CURRENCY;
+  if (code === CFG.BASE_CURRENCY) return Math.round(Number(ugx)||0).toLocaleString("en-GB");
+  const v = convert(ugx);
+  return Math.round(v == null ? Number(ugx)||0 : v).toLocaleString("en-GB");
+}
+/* Compact form used on chips and badges: 1.2M, 480k. */
+/* Compact formatter. Deliberately separate from K() so K never calls itself. */
+const Kraw = n => { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(Math.round(n)); };
+function Kdisplay(ugx) {
+  const v = convert(ugx);
+  return Kraw(v == null ? ugx : v);   // Kraw: the compact formatter, never K again
+}
+
+async function loadRates(force) {
+  let cache = null;
+  try { cache = JSON.parse(localStorage.getItem("fild.rates") || "null"); } catch (e) {}
+  const fresh = cache && cache.at && (Date.now() - cache.at < 12 * 60 * 60 * 1000);
+  if (cache && fresh && !force) { S.rates = cache.rates; S.ratesAt = cache.at; return; }
+  try {
+    const r = await fetch(CFG.RATES_URL);
+    const d = await r.json();
+    if (d && d.rates) {
+      S.rates = d.rates;
+      S.ratesAt = Date.now();
+      try { localStorage.setItem("fild.rates", JSON.stringify({ at: Date.now(), rates: d.rates })); } catch (e) {}
+      render();
+    }
+  } catch (e) { /* offline: everything stays in UGX */ }
+}
+
+/* Guess the visitor's currency from their browser locale, once, then remember
+   whatever they choose instead. */
+/* Timezone is a far better hint than language. A browser set to en-US is the
+   factory default on most machines, including ones sitting in Kampala — using
+   the locale would show a Ugandan client US dollars on their first visit.
+   Anything we can't place stays in UGX, which is always the safe answer. */
+const TZ_TO_CURRENCY = [
+  [/Kampala/i, "UGX"], [/Nairobi/i, "KES"], [/Dar_es_Salaam/i, "TZS"],
+  [/Kigali/i, "RWF"], [/Bujumbura/i, "BIF"], [/Lusaka/i, "ZMW"],
+  [/Harare/i, "USD"], [/Lagos|Abuja|Accra/i, "NGN"], [/Johannesburg|Pretoria|Cairo/i, "ZAR"],
+  [/Dubai|Muscat|Qatar|Riyadh|Bahrain|Kuwait/i, "AED"],
+  [/Kolkata|Calcutta/i, "INR"], [/Shanghai|Chongqing|Urumqi/i, "CNY"],
+  [/Tokyo/i, "JPY"], [/London|Belfast/i, "GBP"], [/Toronto|Vancouver|Edmonton|Winnipeg|Halifax/i, "CAD"],
+  [/Sao_Paulo|Rio/i, "BRL"], [/Istanbul/i, "TRY"],
+  [/^Europe\//i, "EUR"], [/^America\//i, "USD"], [/^Australia\//i, "AUD"], [/^Africa\//i, "UGX"]
+];
+function guessCurrency() {
+  let tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  for (const [re, code] of TZ_TO_CURRENCY) if (re.test(tz)) return code;
+  return CFG.BASE_CURRENCY;   // anywhere we can't place → shillings
+}
+function setCurrency(code) {
+  S.currency = code;
+  try { localStorage.setItem("fild.currency", code); } catch (e) {}
+  render();
+}
+/* The header control. Only offers currencies we actually have a rate for. */
+function currencyPicker() {
+  const have = Object.keys(S.rates || {}).filter(c => S.rates[c] > 0);
+  const pref = CURRENCY_PREFERRED.filter(c => c[0] === CFG.BASE_CURRENCY || have.includes(c[0]));
+  const extra = have.filter(c => !CURRENCY_PREFERRED.some(p => p[0] === c)).sort();
+  const opts = [...pref, ...extra.map(c => [c, c, c])];
+  const cur = S.currency || CFG.BASE_CURRENCY;
+  return `<label class="cur-pick" title="Get rates in your currency">
+    <span class="cur-lead">Rates in your currency</span>
+    <select onchange="setCurrency(this.value)" aria-label="Display currency">
+      ${opts.map(([code, label]) => `<option value="${code}" ${code === cur ? "selected" : ""}>${esc(code)}${label && label !== code ? " · " + esc(label) : ""}</option>`).join("")}
+    </select>
+  </label>`;
+}
+/* Shown under any converted figure, so nobody is misled about what they owe. */
+function conversionNote() {
+  const cur = S.currency || CFG.BASE_CURRENCY;
+  if (cur === CFG.BASE_CURRENCY) return "";
+  if (!rateFor(cur)) return `<div class="cur-note">Showing UGX — today's rate for ${esc(cur)} isn't available.</div>`;
+  const d = S.ratesAt ? new Date(S.ratesAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "today";
+  return `<div class="cur-note">Converted from UGX at the rate for ${esc(d)}. Invoices are issued and paid in UGX.</div>`;
+}
+
+const money = n => moneyDisplay(n);   // was hardcoded UGX; now follows the currency picker
+const money0 = n => moneyDisplay0(n);  // no symbol, still converted
+const K = n => Kdisplay(n);   // compact form, converted with everything else
 const num = n => (Number(n) || 0).toLocaleString("en-GB");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const iso = d => (d ? new Date(d) : new Date()).toISOString().slice(0, 10);
@@ -703,12 +917,12 @@ const sortBy = (arr, f, dir = -1) => [...arr].sort((a, b) => (a[f] > b[f] ? dir 
 /* ---------------- seed data, mirrored from the FiLD invoicing sheet ---------------- */
 const SEED = {
   clients: [
-    { id: "CL-AGENTISI", name: "Agentisi Services", contact: "Alex Kafeero", email: "kafsalex@yahoo.com", phone: "787697697", notes: "Founder: Alex Kafeero", active: true, portal: true, joined: "2026-10-16", packages: ["Growth Package"], onboarding: false }
+    { id: "CL-SUNRISE", name: "Sunrise Traders", contact: "Sandra Nabwire", email: "demo@sunrisetraders.example", phone: "787697697", notes: "Founder: Sandra Nabwire", active: true, portal: true, joined: "2026-10-16", packages: ["Growth Package"], onboarding: false }
   ],
   invoices: [
-    { no: "FILD-2026-003", clientId: "CL-AGENTISI", issue: "2026-10-16", due: "2026-10-31", services: "Growth Package", subtotal: 2000000, discount: 600000, total: 1400000, paid: 1400000, status: "Paid", voided: false, pdf: "https://drive.google.com/file/d/1Jg0Gfw38SPwmY44TCiHbeU0maZMcYFDt/view", notes: "" },
-    { no: "FILD-2026-004", clientId: "CL-AGENTISI", issue: "2026-10-23", due: "2026-11-07", services: "Paid Ad Management", subtotal: 250000, discount: 45000, total: 205000, paid: 205000, status: "Paid", voided: false, pdf: "https://drive.google.com/file/d/1bdLWWfQtoFtU0x4Pt3rGki94a3XulTsV/view", notes: "Paid 205,000 for verifying X platform" },
-    { no: "FILD-2026-005", clientId: "CL-AGENTISI", issue: "2026-11-16", due: "2026-12-01", services: "Growth Package", subtotal: 2000000, discount: 600000, total: 1400000, paid: 0, status: "Unpaid", voided: false, pdf: "https://drive.google.com/file/d/1DcwCvNA644rIS-Puz3EapS-ddmosJ5s2/view", notes: "" }
+    { no: "FILD-2026-003", clientId: "CL-SUNRISE", issue: "2026-10-16", due: "2026-10-31", services: "Growth Package", subtotal: 2000000, discount: 600000, total: 1400000, paid: 1400000, status: "Paid", voided: false, pdf: "https://drive.google.com/file/d/1Jg0Gfw38SPwmY44TCiHbeU0maZMcYFDt/view", notes: "" },
+    { no: "FILD-2026-004", clientId: "CL-SUNRISE", issue: "2026-10-23", due: "2026-11-07", services: "Paid Ad Management", subtotal: 250000, discount: 45000, total: 205000, paid: 205000, status: "Paid", voided: false, pdf: "https://drive.google.com/file/d/1bdLWWfQtoFtU0x4Pt3rGki94a3XulTsV/view", notes: "Paid 205,000 for verifying X platform" },
+    { no: "FILD-2026-005", clientId: "CL-SUNRISE", issue: "2026-11-16", due: "2026-12-01", services: "Growth Package", subtotal: 2000000, discount: 600000, total: 1400000, paid: 0, status: "Unpaid", voided: false, pdf: "https://drive.google.com/file/d/1DcwCvNA644rIS-Puz3EapS-ddmosJ5s2/view", notes: "" }
   ],
   lineItems: [
     { no: "FILD-2026-003", item: "Growth Package", desc: "", qty: 1, rate: 2000000, amount: 2000000 },
@@ -716,36 +930,36 @@ const SEED = {
     { no: "FILD-2026-005", item: "Growth Package", desc: "", qty: 1, rate: 2000000, amount: 2000000 }
   ],
   payments: [
-    { date: "2026-10-17", no: "FILD-2026-003", clientId: "CL-AGENTISI", amount: 300000, method: "Mobile money", ref: "FILD-2026-003-R1" },
-    { date: "2026-10-23", no: "FILD-2026-004", clientId: "CL-AGENTISI", amount: 205000, method: "Mobile money", ref: "FILD-2026-004-R1" },
-    { date: "2026-11-16", no: "FILD-2026-003", clientId: "CL-AGENTISI", amount: 1100000, method: "Mobile money", ref: "FILD-2026-003-R2" }
+    { date: "2026-10-17", no: "FILD-2026-003", clientId: "CL-SUNRISE", amount: 300000, method: "Mobile money", ref: "FILD-2026-003-R1" },
+    { date: "2026-10-23", no: "FILD-2026-004", clientId: "CL-SUNRISE", amount: 205000, method: "Mobile money", ref: "FILD-2026-004-R1" },
+    { date: "2026-11-16", no: "FILD-2026-003", clientId: "CL-SUNRISE", amount: 1100000, method: "Mobile money", ref: "FILD-2026-003-R2" }
   ],
   requests: [
-    { id: "REQ-2026-014", org: "Kampala Maisha", person: "Nabirye Sarah", email: "sarah@kampalamaisha.co.ug", phone: "772114500", type: "Company", pillars: ["Digital"], services: ["Growth Package", "Paid Ad Management"], goal: "We want a consistent content engine for our events brand and paid ads to fill each edition.", timeline: "Start within 3 weeks", budget: "2M – 3.5M / month", heard: "Instagram", notes: "Brand assets ready. Prefers a monthly retainer over one-off posts.", status: "New", created: "2026-11-21" },
-    { id: "REQ-2026-013", org: "Savanna Agro Ltd", person: "Tumusiime Brian", email: "brian@savannaagro.com", phone: "701885002", type: "Company", pillars: ["Digital", "Fi"], services: ["Starter Package"], goal: "Explain our export financing offer to farmers in a simple video series.", timeline: "December", budget: "1M – 2M / month", heard: "Referral", notes: "Needs Luganda subtitles.", status: "Proposal sent", created: "2026-11-14" },
-    { id: "REQ-2026-012", org: "Nakato Wellness", person: "Nakato Aisha", email: "hello@nakatowellness.com", phone: "788443210", type: "Individual", pillars: ["L"], services: ["4 Long-form Videos", "Thumbnail Design"], goal: "Weekly wellness episodes edited from one long shoot.", timeline: "Next month", budget: "Under 1M", heard: "TikTok", notes: "Wants a trial edit first.", status: "In review", created: "2026-11-06" }
+    { id: "REQ-2026-014", org: "Hilltop Bakery", person: "Namono Grace", email: "grace@hilltopbakery.example", phone: "772114500", type: "Company", pillars: ["Digital"], services: ["Growth Package", "Paid Ad Management"], goal: "We want a consistent content engine for our events brand and paid ads to fill each edition.", timeline: "Start within 3 weeks", budget: "2M – 3.5M / month", heard: "Instagram", notes: "Brand assets ready. Prefers a monthly retainer over one-off posts.", status: "New", created: "2026-11-21" },
+    { id: "REQ-2026-013", org: "Riverside Clinic", person: "Okello Daniel", email: "daniel@riversideclinic.example", phone: "701885002", type: "Company", pillars: ["Digital", "Fi"], services: ["Starter Package"], goal: "Explain our export financing offer to farmers in a simple video series.", timeline: "December", budget: "1M – 2M / month", heard: "Referral", notes: "Needs Luganda subtitles.", status: "Proposal sent", created: "2026-11-14" },
+    { id: "REQ-2026-012", org: "Lakeview Fitness", person: "Achieng Mercy", email: "mercy@lakeviewfitness.example", phone: "788443210", type: "Individual", pillars: ["L"], services: ["4 Long-form Videos", "Thumbnail Design"], goal: "Weekly wellness episodes edited from one long shoot.", timeline: "Next month", budget: "Under 1M", heard: "TikTok", notes: "Wants a trial edit first.", status: "In review", created: "2026-11-06" }
   ],
   metrics: [
-    { clientId: "CL-AGENTISI", platform: "TikTok", handle: "@agentisi", followers: 12480, prev: 11390, engagement: 6.4, posts: 46, reach: 213400, updated: "2026-11-18", note: "Two reels crossed 40k views." },
-    { clientId: "CL-AGENTISI", platform: "Instagram", handle: "@agentisi.services", followers: 8410, prev: 7980, engagement: 4.1, posts: 38, reach: 137200, updated: "2026-11-18", note: "Carousel format outperforming singles." },
-    { clientId: "CL-AGENTISI", platform: "X", handle: "@AgentisiS", followers: 3260, prev: 3210, engagement: 2.3, posts: 61, reach: 62400, updated: "2026-11-18", note: "Verification complete; impressions up." },
-    { clientId: "CL-AGENTISI", platform: "LinkedIn", handle: "Agentisi Services", followers: 1740, prev: 1480, engagement: 3.6, posts: 22, reach: 41900, updated: "2026-11-18", note: "B2B leads coming from founder posts." },
-    { clientId: "CL-AGENTISI", platform: "YouTube", handle: "@agentisi", followers: 980, prev: 860, engagement: 5.2, posts: 14, reach: 38400, updated: "2026-11-18", note: "Long-form retention 46%." }
+    { clientId: "CL-SUNRISE", platform: "TikTok", handle: "@sunrisetraders", followers: 12480, prev: 11390, engagement: 6.4, posts: 46, reach: 213400, updated: "2026-11-18", note: "Two reels crossed 40k views." },
+    { clientId: "CL-SUNRISE", platform: "Instagram", handle: "@sunrise.traders", followers: 8410, prev: 7980, engagement: 4.1, posts: 38, reach: 137200, updated: "2026-11-18", note: "Carousel format outperforming singles." },
+    { clientId: "CL-SUNRISE", platform: "X", handle: "@sunrisetradersug", followers: 3260, prev: 3210, engagement: 2.3, posts: 61, reach: 62400, updated: "2026-11-18", note: "Verification complete; impressions up." },
+    { clientId: "CL-SUNRISE", platform: "LinkedIn", handle: "Sunrise Traders", followers: 1740, prev: 1480, engagement: 3.6, posts: 22, reach: 41900, updated: "2026-11-18", note: "B2B leads coming from founder posts." },
+    { clientId: "CL-SUNRISE", platform: "YouTube", handle: "@sunrisetraders", followers: 980, prev: 860, engagement: 5.2, posts: 14, reach: 38400, updated: "2026-11-18", note: "Long-form retention 46%." }
   ],
   posts: [
-    { clientId: "CL-AGENTISI", platform: "TikTok", title: "Why your business still isn't showing up online", url: "https://www.tiktok.com/@agentisi/video/7481120039", date: "2026-11-15", views: 41200, likes: 3180, comments: 142, pillar: "D" },
-    { clientId: "CL-AGENTISI", platform: "Instagram", title: "5 numbers to check before you spend on ads", url: "https://www.instagram.com/p/DSxKampala91/", date: "2026-11-13", views: 18400, likes: 1420, comments: 88, pillar: "Fi" },
-    { clientId: "CL-AGENTISI", platform: "X", title: "Thread: what a content retainer actually buys", url: "https://x.com/AgentisiS/status/18912004413", date: "2026-11-11", views: 9600, likes: 410, comments: 37, pillar: "D" },
-    { clientId: "CL-AGENTISI", platform: "LinkedIn", title: "Case note: 3 months of consistent posting", url: "https://www.linkedin.com/posts/agentisi-3-months", date: "2026-11-08", views: 6120, likes: 268, comments: 44, pillar: "D" },
-    { clientId: "CL-AGENTISI", platform: "YouTube", title: "Behind the shoot: Agentisi open day", url: "https://youtu.be/Agen2026openday", date: "2026-11-02", views: 28400, likes: 1920, comments: 121, pillar: "L" }
+    { clientId: "CL-SUNRISE", platform: "TikTok", title: "Why your business still isn't showing up online", url: "https://www.tiktok.com/@sunrisetraders/video/7481120039", date: "2026-11-15", views: 41200, likes: 3180, comments: 142, pillar: "D" },
+    { clientId: "CL-SUNRISE", platform: "Instagram", title: "5 numbers to check before you spend on ads", url: "https://www.instagram.com/p/DSxKampala91/", date: "2026-11-13", views: 18400, likes: 1420, comments: 88, pillar: "Fi" },
+    { clientId: "CL-SUNRISE", platform: "X", title: "Thread: what a content retainer actually buys", url: "https://x.com/Sunrise TradersS/status/18912004413", date: "2026-11-11", views: 9600, likes: 410, comments: 37, pillar: "D" },
+    { clientId: "CL-SUNRISE", platform: "LinkedIn", title: "Case note: 3 months of consistent posting", url: "https://www.linkedin.com/posts/agentisi-3-months", date: "2026-11-08", views: 6120, likes: 268, comments: 44, pillar: "D" },
+    { clientId: "CL-SUNRISE", platform: "YouTube", title: "Behind the shoot: Sunrise Traders open day", url: "https://youtu.be/Agen2026openday", date: "2026-11-02", views: 28400, likes: 1920, comments: 121, pillar: "L" }
   ],
   rateCard: [
-    { category: "Retainer Package", item: "Starter Package", rate: 1200000, note: "per month · UGX 350,000/week" },
-    { category: "Retainer Package", item: "Growth Package", rate: 2000000, note: "per month · UGX 550,000/week" },
-    { category: "Retainer Package", item: "Scale Package", rate: 3000000, note: "per month · UGX 800,000/week" },
+    { category: "Retainer Package", item: "Starter Package", rate: 1200000, note: "per month" },
+    { category: "Retainer Package", item: "Growth Package", rate: 2000000, note: "per month" },
+    { category: "Retainer Package", item: "Scale Package", rate: 3000000, note: "per month" },
     { category: "Retainer Package", item: "Custom Package", rate: 4000000, note: "from, per month" },
     { category: "One-Time Fee", item: "Onboarding & Strategy", rate: 750000, note: "one-time, per engagement" },
-    { category: "Ad Management", item: "Paid Ad Management", rate: 250000, note: "10–15% of ad spend, min UGX 250,000" },
+    { category: "Ad Management", item: "Paid Ad Management", rate: 250000, note: "10–15% of ad spend" },
     { category: "Add-on", item: "YouTube Management", rate: 500000, note: "per month" },
     { category: "Add-on", item: "2 Long-form Videos", rate: 600000, note: "600,000 – 1,000,000" },
     { category: "Add-on", item: "4 Long-form Videos", rate: 1200000, note: "1,200,000 – 1,800,000" },
@@ -759,8 +973,74 @@ const SEED = {
 /* packages — contents and prices taken from the FiLD Digital Growth & Content
    Management Client Proposal (Aug 2026) */
 const ONBOARDING = { item: "Onboarding & Strategy", rate: 750000, note: "one-time, per engagement" };
+
+/* ---- The three pillars, from the About FiLD brief ----
+   Each pillar lists components. A component with no price_from is quoted after
+   a conversation, because the work genuinely varies. */
+const PILLARS = [
+  { key: "Finance",   letter: "Fi", blurb: "Making the numbers work behind every idea.",
+    items: ["Costing and expense tracking","Budgeting and financial planning",
+            "Financial statements","Costing and budgets for other teams",
+            "Invoicing and payment tracking","Records and bookkeeping systems"] },
+  { key: "Lifestyle", letter: "L",  blurb: "People and culture at the centre.",
+    items: ["Culture and engagement diagnostics","Values and policy translation",
+            "Leadership and manager coaching","Employee lifecycle and experience",
+            "Change management"] },
+  { key: "Digital",   letter: "D",  blurb: "Content and campaigns that grow your presence.",
+    items: ["Starter Package","Growth Package","Scale Package","Custom Package",
+            "Short-form video","Thumbnail design","Long-form videos","YouTube management",
+            "Ad management"] },
+  { key: "Systems",   letter: "S",  blurb: "Websites, tools and automation that carry the work.",
+    items: ["Website","Web application","Booking and scheduling system",
+            "Payment and invoicing system","Records and bookkeeping system",
+            "Workflow automation","Reporting and dashboards","Email and notification setup",
+            "Content calendar and scheduling","Feedback and engagement tracking",
+            "Integrations","Data migration","Training and handover"] }
+];
+/* Prices come from the database when live, and this table when offline. */
+const SERVICE_FALLBACK = [
+  {pillar:"Finance",item:"Costing and expense tracking",price_from:null,billing:"quote"},
+  {pillar:"Finance",item:"Budgeting and financial planning",price_from:null,billing:"quote"},
+  {pillar:"Finance",item:"Financial statements",price_from:null,billing:"quote"},
+  {pillar:"Finance",item:"Costing and budgets for other teams",price_from:null,billing:"quote"},
+  {pillar:"Finance",item:"Invoicing and payment tracking",price_from:null,billing:"quote"},
+  {pillar:"Finance",item:"Records and bookkeeping systems",price_from:null,billing:"quote"},
+  {pillar:"Lifestyle",item:"Culture and engagement diagnostics",price_from:null,billing:"quote"},
+  {pillar:"Lifestyle",item:"Values and policy translation",price_from:null,billing:"quote"},
+  {pillar:"Lifestyle",item:"Leadership and manager coaching",price_from:null,billing:"quote"},
+  {pillar:"Lifestyle",item:"Employee lifecycle and experience",price_from:null,billing:"quote"},
+  {pillar:"Lifestyle",item:"Change management",price_from:null,billing:"quote"},
+  {pillar:"Digital",item:"Starter Package",price_from:1200000,billing:"retainer"},
+  {pillar:"Digital",item:"Growth Package",price_from:2000000,billing:"retainer"},
+  {pillar:"Digital",item:"Scale Package",price_from:3000000,billing:"retainer"},
+  {pillar:"Digital",item:"Custom Package",price_from:4000000,billing:"retainer"},
+  {pillar:"Digital",item:"Short-form video",price_from:100000,billing:"one-off"},
+  {pillar:"Digital",item:"Thumbnail design",price_from:75000,billing:"one-off"},
+  {pillar:"Digital",item:"Long-form videos",price_from:800000,billing:"one-off"},
+  {pillar:"Digital",item:"YouTube management",price_from:500000,billing:"one-off"},
+  {pillar:"Digital",item:"Ad management",price_from:250000,billing:"one-off"},
+  {pillar:"Systems",item:"Website",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Web application",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Booking and scheduling system",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Payment and invoicing system",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Records and bookkeeping system",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Workflow automation",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Reporting and dashboards",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Email and notification setup",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Content calendar and scheduling",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Feedback and engagement tracking",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Integrations",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Data migration",price_from:null,billing:"quote"},
+  {pillar:"Systems",item:"Training and handover",price_from:null,billing:"quote"}
+];
+function serviceFor(pillar, item) {
+  return (S.services && S.services.find(x => x.pillar === pillar && x.item === item))
+      || SERVICE_FALLBACK.find(x => x.pillar === pillar && x.item === item) || {};
+}
+const priceLine = o => o.price_from ? "From " + money0(o.price_from) : "Quoted after we talk";
+
 const PACKAGES = [
-  { id: "Starter Package", name: "Starter", price: 1200000, weekly: "UGX 350,000 / week", per: "month",
+  { id: "Starter Package", name: "Starter", price: 1200000, per: "month",
     blurb: "Small businesses building consistency and basic visibility.",
     includes: ["Initial business and competitor research", "Social media audit",
       "Monthly content strategy and calendar", "3 posts per week — 12–14 pieces a month",
@@ -768,7 +1048,7 @@ const PACKAGES = [
       "Scheduling and publishing", "Basic comment and message monitoring",
       "Basic paid campaign setup", "Monthly performance report and review"],
     note: "Advertising spend is separate and paid by the client." },
-  { id: "Growth Package", name: "Growth", price: 2000000, weekly: "UGX 550,000 / week", per: "month", featured: true,
+  { id: "Growth Package", name: "Growth", price: 2000000, per: "month", featured: true,
     blurb: "Businesses actively seeking visibility, enquiries and sales.",
     includes: ["Business, audience and competitor research", "Monthly strategy and campaign planning",
       "16–20 content pieces a month", "6–8 short-form videos a month",
@@ -777,7 +1057,7 @@ const PACKAGES = [
       "Paid advertising strategy, setup and optimisation",
       "Monthly performance dashboard", "Monthly strategy meeting and next-month recommendations"],
     note: "Advertising spend is separate and paid by the client." },
-  { id: "Scale Package", name: "Scale", price: 3000000, weekly: "UGX 800,000 / week", per: "month",
+  { id: "Scale Package", name: "Scale", price: 3000000, per: "month",
     blurb: "Established businesses needing heavier production and wider digital support.",
     includes: ["Everything in Growth", "20–25+ monthly content pieces", "8–12 short-form videos",
       "Up to two content production days a month", "Campaign-specific content",
@@ -785,7 +1065,7 @@ const PACKAGES = [
       "Email marketing within scope", "Lead-generation and retargeting campaigns",
       "Detailed analytics and optimisation", "Bi-weekly strategy meetings"],
     note: "Development work, major website changes, influencer campaigns and ad spend are quoted separately." },
-  { id: "Custom Package", name: "Custom", price: 4000000, from: true, weekly: "from UGX 1,000,000 / week", per: "month",
+  { id: "Custom Package", name: "Custom", price: 4000000, from: true, per: "month",
     blurb: "Larger campaigns, multiple business units or higher production requirements.",
     includes: ["Scoped from your goal, not a template", "Multi-brand or multi-unit support",
       "Heavier production requirements", "Mix of retainer and one-off projects",
@@ -793,7 +1073,7 @@ const PACKAGES = [
     note: "Quoted per scope after a discovery call." }
 ];
 const ADDONS = [
-  { item: "Paid Ad Management", rate: 250000, note: "10–15% of ad spend, min UGX 250,000" },
+  { item: "Paid Ad Management", rate: 250000, note: "10–15% of ad spend" },
   { item: "YouTube Management", rate: 500000, note: "per month" },
   { item: "2 Long-form Videos", rate: 600000, note: "600,000 – 1,000,000" },
   { item: "4 Long-form Videos", rate: 1200000, note: "1,200,000 – 1,800,000" },
@@ -816,6 +1096,11 @@ const PLATFORMS = Object.keys(PLATFORM_STYLE);
 
 /* ---------------- state ---------------- */
 const DEFAULT_STATE = () => ({
+  services: [],           // the pillar catalogue, straight from the database
+  pillar: "Digital",      // which pillar the packages page is showing
+  currency: null,         // what the visitor chose to see prices in
+  rates: null,            // { CODE: rate } where 1 UGX = rate CODE
+  ratesAt: null,
   session: null,          // { role:'admin'|'client', email, clientId }
   clients: JSON.parse(JSON.stringify(SEED.clients)),
   invoices: JSON.parse(JSON.stringify(SEED.invoices)),
@@ -826,11 +1111,11 @@ const DEFAULT_STATE = () => ({
   posts: JSON.parse(JSON.stringify(SEED.posts)),
   rateCard: JSON.parse(JSON.stringify(SEED.rateCard)),
   profiles: [
-    { clientId: "CL-AGENTISI", platform: "TikTok", handle: "@agentisi", url: "https://www.tiktok.com/@agentisi", followers: 12480, active: true },
-    { clientId: "CL-AGENTISI", platform: "Instagram", handle: "@agentisi.services", url: "https://instagram.com/agentisi.services", followers: 8410, active: true },
-    { clientId: "CL-AGENTISI", platform: "X", handle: "@AgentisiS", url: "https://x.com/AgentisiS", followers: 3260, active: true },
-    { clientId: "CL-AGENTISI", platform: "LinkedIn", handle: "Agentisi Services", url: "https://linkedin.com/company/agentisi", followers: 1740, active: true },
-    { clientId: "CL-AGENTISI", platform: "YouTube", handle: "@agentisi", url: "https://youtube.com/@agentisi", followers: 980, active: true }
+    { clientId: "CL-SUNRISE", platform: "TikTok", handle: "@sunrisetraders", url: "https://www.tiktok.com/@sunrisetraders", followers: 12480, active: true },
+    { clientId: "CL-SUNRISE", platform: "Instagram", handle: "@sunrise.traders", url: "https://instagram.com/agentisi.services", followers: 8410, active: true },
+    { clientId: "CL-SUNRISE", platform: "X", handle: "@sunrisetradersug", url: "https://x.com/Sunrise TradersS", followers: 3260, active: true },
+    { clientId: "CL-SUNRISE", platform: "LinkedIn", handle: "Sunrise Traders", url: "https://linkedin.com/company/agentisi", followers: 1740, active: true },
+    { clientId: "CL-SUNRISE", platform: "YouTube", handle: "@sunrisetraders", url: "https://youtube.com/@sunrisetraders", followers: 980, active: true }
   ],
   metricsUpdated: "2026-11-18",
   lastSync: null
@@ -953,9 +1238,18 @@ async function syncDown() {
                       : await api("bootstrap");
   if (!r) return;
   if (r.data) {
+    // Preserve the things that belong to the visitor rather than the database:
+    // their sign-in proof, their chosen currency, the cached rates and the tab
+    // they were looking at. Rebuilding S from scratch would silently reset the
+    // currency back to UGX on every sync.
+    const keepLocal = { currency: S.currency, rates: S.rates, ratesAt: S.ratesAt,
+                        pillar: S.pillar, token: S.session?.token, refresh: S.session?.refresh };
     S = Object.assign(DEFAULT_STATE(), { session: S.session }, r.data);
+    S.currency = keepLocal.currency; S.rates = keepLocal.rates; S.ratesAt = keepLocal.ratesAt;
+    S.pillar = keepLocal.pillar || S.pillar;
     S.lastSync = new Date().toISOString();
     if (r.metricsUpdated) S.metricsUpdated = r.metricsUpdated;
+    if (r.services) S.services = r.services;
     // Keep the JWT. Rebuilding the session without it would drop the proof of
     // identity and every later request would fall back to the anonymous key,
     // which the database answers with zero rows.
@@ -1105,7 +1399,7 @@ function navBar(page) {
       <!-- Wordmark slot: drop the official FiLD SVG in place of this text when you have it.
            The reversed-L detail is intentional and must come from the logo file, never CSS. -->
       <span class="wordmark">FiLD</span>
-      <span class="brand-tag">Feel it all</span>
+      <span class="brand-tag">Different minds. One vision.</span>
     </a>
     <button class="burger" id="burger" aria-expanded="${R.menu ? "true" : "false"}" aria-label="Menu" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -1113,6 +1407,7 @@ function navBar(page) {
     <nav class="nav ${R.menu ? "open" : ""}" id="nav">
       ${links.map(([p, t]) => `<a href="#${p}" class="${page === p ? "on" : ""}" onclick="event.preventDefault();go('${p}')">${t}</a>`).join("")}
       <span class="nav-sep"></span>
+      ${currencyPicker()}
       ${signed
         ? (S.session.role === "admin"
             ? `<a href="#admin" class="${page === "admin" ? "on" : ""}" onclick="event.preventDefault();go('admin')">Workspace</a>
@@ -1132,6 +1427,7 @@ function footer() {
       <div style="margin-top:6px">Finance. Life. Done differently. · Uganda-rooted, globally built.</div>
     </div>
     <div style="text-align:right">
+      <div style="margin-bottom:12px">${currencyPicker()}</div>
       <div><a href="#packages" onclick="event.preventDefault();go('packages')">Packages</a> · <a href="#request" onclick="event.preventDefault();go('request')">Start a project</a> · <a href="#signin" onclick="event.preventDefault();go('signin')">Client sign in</a></div>
       <div style="margin-top:6px">${esc(CFG.SITE)} · ${esc(CFG.PHONE)}${API_ON() ? ` · <span style="color:var(--purple-soft)">sheet connected</span>` : ` · <span style="color:#7E7590">demo data</span>`}</div>
     </div>
@@ -1144,17 +1440,17 @@ function viewHome() {
   return `
   <section class="hero"><div class="wrap hero-grid">
     <div>
-      <div class="hero-kicker">Finance · Lifestyle · Digital</div>
-      <h1>Feel it all.<br><em>Then build it properly.</em></h1>
-      <p class="hero-lede">FiLD is a Uganda-rooted media and digital studio. We run content, campaigns and reporting for companies, NGOs and individuals — and we hand you the numbers, not just the posts.</p>
+      <div class="hero-kicker">Finance · Lifestyle · Digital · Systems</div>
+      <h1>Different minds.<br><em>One vision.</em></h1>
+      <p class="hero-lede">FiLD is a creative consultancy. We don’t only create content — we look at how your finances, your people and culture, your digital presence, and the systems underneath all of it work together.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#request" onclick="event.preventDefault();go('request')">Start the conversation</a>
+        <a class="btn btn-primary" href="#request" onclick="event.preventDefault();go('request')">Help you the FiLD way</a>
         <a class="btn btn-ghost-dark" href="#packages" onclick="event.preventDefault();go('packages')">See the packages</a>
       </div>
       <div class="hero-meta">
-        <div><strong>3</strong>pillars, one team</div>
+        <div><strong>4</strong>teams, one plan</div>
         <div><strong>Portal</strong>for every client</div>
-        <div><strong>UGX</strong>transparent rates</div>
+        <div><strong>Global</strong>rates in your currency</div>
       </div>
     </div>
     <aside class="hero-card">
@@ -1162,8 +1458,9 @@ function viewHome() {
       <p class="muted">Your invoices, monthly spend, platform growth and every post we've published live in one dashboard.</p>
       <div class="pillar-row">
         <div class="pillar-line"><span class="pillar-dot" style="background:var(--purple)"></span><b>Fi — Finance</b><span>Invoices, spend, reporting</span></div>
-        <div class="pillar-line"><span class="pillar-dot" style="background:var(--sand)"></span><b>L — Lifestyle</b><span>Story, culture, wellness</span></div>
+        <div class="pillar-line"><span class="pillar-dot" style="background:var(--sand)"></span><b>L — Lifestyle</b><span>People, culture, change</span></div>
         <div class="pillar-line"><span class="pillar-dot" style="background:var(--purple)"></span><b>D — Digital</b><span>Content, ads, brand growth</span></div>
+        <div class="pillar-line"><span class="pillar-dot" style="background:var(--ink-3)"></span><b>S — Systems</b><span>Websites, tools, automation</span></div>
       </div>
       <a class="btn btn-primary" style="width:100%;margin-top:20px" href="#signin" onclick="event.preventDefault();go('signin')">Sign in to your portal</a>
     </aside>
@@ -1171,20 +1468,23 @@ function viewHome() {
 
   <section class="section"><div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Three pillars</div>
-      <h2>One brand, three disciplines that talk to each other.</h2>
-      <p>Most agencies sell you content. We put money, life and digital in the same room — so the campaign that grows your following also explains your numbers.</p>
+      <div class="eyebrow">Who we are</div>
+      <h2>Four teams, one plan.</h2>
+      <p>FiLD is four teams working from one brief. Finance makes the numbers work behind every idea. Digital builds and grows your presence. Lifestyle keeps people and culture at the centre. And Systems puts the tools underneath so it holds without you chasing it.</p>
     </div>
-    <div class="grid g3">
+    <div class="grid g4">
       <div class="pillar-card fi"><span class="pillar-tag">Fi · Finance</span><h3>Money, made legible</h3>
         <p>Financial clarity, habits, investment insight and economic literacy — for the people who follow you and the people who pay you.</p>
         <ul><li>Data analysis with plain-language findings</li><li>Finance content series and explainers</li><li>Partner network of finance experts</li></ul></div>
-      <div class="pillar-card l"><span class="pillar-tag">L · Lifestyle</span><h3>Life by design</h3>
-        <p>Purposeful living, culture and wellness. Story-led work that people actually finish watching.</p>
-        <ul><li>Documentary-style brand films</li><li>Creator and influencer collaborations</li><li>Wellness and culture series</li></ul></div>
+      <div class="pillar-card l"><span class="pillar-tag">L · Lifestyle</span><h3>People and culture, diagnosed</h3>
+        <p>How your organisation actually works — what people believe, how they behave, and what has to change. We measure first, then develop, then carry the change through.</p>
+        <ul><li>Culture and engagement diagnostics</li><li>Leadership and manager coaching</li><li>Change management</li></ul></div>
       <div class="pillar-card d"><span class="pillar-tag">D · Digital</span><h3>Growth you can audit</h3>
         <p>Strategy, content, brand identity, social media management, SEO and paid ads — reported in a dashboard you can open any time.</p>
         <ul><li>Full social media management</li><li>Video editing, graphics, thumbnails</li><li>Paid ad management and reporting</li></ul></div>
+      <div class="pillar-card s"><span class="pillar-tag">S · Systems</span><h3>Tools that hold without you</h3>
+        <p>Websites, booking, invoicing, records and automation — built to hand over, so the work keeps moving when nobody is watching it.</p>
+        <ul><li>Websites and web applications</li><li>Booking, payments and records systems</li><li>Workflow automation and dashboards</li></ul></div>
     </div>
   </div></section>
 
@@ -1204,7 +1504,8 @@ function viewHome() {
 
   <section class="section"><div class="wrap">
     <div class="section-head"><div class="eyebrow">Packages</div><h2>Published rates, not "let's jump on a call".</h2>
-      <p>Four retainers, and add-ons you can stack on any of them. Every price is in UGX and shown on the invoice.</p></div>
+      <p>Four retainers, and add-ons you can stack on any of them. Prices are set in UGX and converted at today's rate — invoices are always issued in UGX.</p>
+      <div class="pub-cur">${currencyPicker()}</div></div>
     <div class="grid g4">${PACKAGES.map(packageCard).join("")}</div>
     <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn btn-dark" href="#packages" onclick="event.preventDefault();go('packages')">Compare everything</a>
@@ -1225,7 +1526,7 @@ function packageCard(p) {
   return `<div class="pkg ${p.featured ? "featured" : ""}">
     ${p.featured ? `<div class="pkg-flag">Most taken</div>` : ""}
     <h3>${esc(p.name)}</h3>
-    <div class="price">${p.from ? "from " : ""}${money0(p.price)}<small> UGX / ${p.per}</small></div>
+    <div class="price">${p.from ? "from " : ""}${money0(p.price)}<small> ${esc(curCode())} / ${esc(p.per)}</small></div>
     <div class="pkg-note">${esc(p.limit || (p.blurb ? "" : ""))}</div>
     <p style="color:var(--body);font-size:13.5px;margin-top:10px">${esc(p.blurb)}</p>
     <ul>${p.includes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
@@ -1234,14 +1535,70 @@ function packageCard(p) {
 }
 
 /* ================= PUBLIC: PACKAGES ================= */
+
+/* Which pillar is on screen, and the panel that lists its components. */
+function pickPillar(key) { R.pillar = key; render(); }
+function pillarPanel(key) {
+  const p = PILLARS.find(x => x.key === key) || PILLARS[2];
+  const rows = p.items.map(item => {
+    const o = serviceFor(key, item);
+    const isQuote = !o.price_from;
+    return `<div class="svc-row">
+      <div><b>${esc(item)}</b>
+        ${o.description ? `<span>${esc(o.description)}</span>` : ""}</div>
+      <div class="pillar-price">${isQuote
+        ? `<em>Quoted after we talk</em>`
+        : `<b>From ${money0(o.price_from)} ${esc(curCode())}</b><span>${o.billing === "retainer" ? "per month" : "per project"}</span>`}</div>
+    </div>`;
+  }).join("");
+  const quoteOnly = key === "Finance" && p.items.every(i => !serviceFor(key, i).price_from);
+  return `<div class="pillar-inner">
+    <div class="pillar-head"><h3>${esc(p.key)}</h3><p>${esc(p.blurb)}</p></div>
+    ${quoteOnly ? `<div class="pillar-note">Finance and Lifestyle work is scoped to your situation, so we quote each piece after listening. Tell us what you need and we'll put real numbers to it.</div>` : ""}
+    ${key === "Lifestyle" ? `<div class="pillar-note">People and culture work is diagnostic: we start by understanding what is actually happening, then build the policies, coaching and change plan that fit your institution. Every engagement is quoted after that first conversation, because scope depends on headcount and how deep the issue runs.</div>` : ""}
+    ${key === "Digital" ? `<div class="pillar-note">Content and campaign work is priced below. Anything you don't see here, ask — we'll scope it.</div>` : ""}
+    ${key === "Systems" ? `<div class="pillar-note"><b>Everything here is quoted.</b> A website that takes enquiries is a different job from a booking system with payments. Tell us what it has to do and we'll put a real number to it — no guesswork on either side.</div>` : ""}
+    <div class="svc-list">${rows}</div>
+  </div>`;
+}
+
+/* Budget-aware enquiry: instead of guessing, ask what they'd like to spend and
+   let them tick the components they want. */
+
+function toggleSvcEvent(el) {
+  const v = el.value;
+  if (el.checked) { if (!RQ.services.includes(v)) RQ.services.push(v); }
+  else { RQ.services = RQ.services.filter(x => x !== v); }
+  updateQuote();
+}
+
 function viewPackages() {
   const addons = S.rateCard.filter(r => r.category === "Add-on").length ? S.rateCard.filter(r => r.category === "Add-on") : ADDONS;
   return `
   <section class="app"><div class="wrap" style="padding:56px 24px 0">
     <div class="section-head">
-      <div class="eyebrow">Packages & add-ons</div>
-      <h2>Pick a retainer, then make it yours.</h2>
-      <p>Retainers cover the recurring work. Add-ons stack on top — a shoot, extra long-form edits, ad management, email. Everything is priced before you commit.</p>
+      <div class="eyebrow">Four teams, one plan</div>
+      <h2>Finance, Lifestyle, Digital and Systems.</h2>
+      <p>Each team does its own work, and they talk to each other. Pick the parts you want, or start from a ready-made retainer. Where we quote after a conversation, we tell you so — no invented numbers.</p>
+      <div class="pub-cur">${currencyPicker()}</div>
+    </div>
+    <div class="pillar-tabs" id="pillarTabs">
+      ${PILLARS.map(p => `<button class="pillar-tab ${R.pillar === p.key ? "on" : ""}" onclick="pickPillar('${p.key}')">
+        <span class="pillar-letter">${p.letter}</span><span><b>${p.key}</b><em>${esc(p.blurb)}</em></span></button>`).join("")}
+    </div>
+    <div class="pillar-panel">
+      ${pillarPanel(R.pillar || "Digital")}
+      ${conversionNote()}
+      <div class="mini-note" style="margin-top:20px"><span class="dot-live"></span><span>Nothing here is a commitment. Tell us what you're considering and we'll come back with a scoped quote in two working days.</span></div>
+      <div style="margin-top:16px"><a class="btn btn-primary" href="#request" onclick="event.preventDefault();go('request')">Build your own quote</a></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Monthly retainers</div>
+      <h2>If you'd rather have someone run it all.</h2>
+      <p>Recurring content and campaign management, priced monthly. Add-ons stack on top.</p>
     </div>
     <div class="grid g4">${PACKAGES.map(packageCard).join("")}</div>
   </div></section>
@@ -1268,6 +1625,38 @@ function viewPackages() {
 
 /* ================= PUBLIC: REQUEST / PROPOSAL ================= */
 let RQ = { services: [], pillars: [], returning: false };
+
+/* The service list mirrors the ticked pillars. Unticking a pillar clears its
+   services, so nobody can submit a Finance enquiry carrying Digital lines. */
+const PILLAR_CODE = { Finance: "Fi", Lifestyle: "L", Digital: "D", Systems: "S" };
+function refreshFormServices() {
+  const chosen = [...document.querySelectorAll('input[name="pillar"]:checked')].map(x => x.value);
+  const box = document.getElementById("svcGrid");
+  if (!box) return;
+
+  // drop anything that no longer belongs to a ticked pillar
+  RQ.services = RQ.services.filter(svc => chosen.some(k => {
+    const p = PILLARS.find(x => x.key === k);
+    return p && p.items.includes(svc);
+  }));
+
+  if (!chosen.length) {
+    box.innerHTML = `<div style="color:var(--muted);font-size:13px;padding:6px 0">Choose a team above and its services appear here.</div>`;
+  } else {
+    box.innerHTML = chosen.map(k => {
+      const p = PILLARS.find(x => x.key === k);
+      return `<div class="svc-group"><div class="svc-group-head">${esc(k)}</div>
+        ${p.items.map(item => {
+          const o = serviceFor(k, item);
+          const on = RQ.services.includes(item);
+          return `<label class="chk" data-svc="${esc(item)}"><input type="checkbox" name="service" value="${esc(item)}" ${on ? "checked" : ""}
+            onchange="toggleSvcEvent(this)"><span class="c-name">${esc(item)}</span>
+            <span class="c-amt">${o.price_from ? "From " + K(o.price_from) : "quote"}</span></label>`;
+        }).join("")}</div>`;
+    }).join("");
+  }
+  updateQuote();
+}
 function viewRequest() {
   return `
   <section class="app"><div class="wrap" style="padding:48px 24px 0">
@@ -1279,29 +1668,25 @@ function viewRequest() {
     <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:26px;align-items:start" class="req-grid">
       <form id="reqForm" class="card" style="padding:28px" onsubmit="submitRequest(event)">
         <div class="form-grid">
-          ${field("Your name", `<input class="input" name="person" required placeholder="e.g. Alex Kafeero">`)}
-          ${field("Organisation", `<input class="input" name="org" required placeholder="e.g. Agentisi Services">`)}
-          ${field("Email", `<input class="input" type="email" name="email" required placeholder="you@company.com">`)}
+          ${field("Your name", `<input class="input" name="person" required placeholder="e.g. Sandra Nabwire">`)}
+          ${field("Organisation", `<input class="input" name="org" required placeholder="e.g. Sunrise Traders">`)}
+          ${field("Email", `<input class="input" type="email" name="email" required placeholder="you@example.com">`)}
           ${field("Phone / WhatsApp", `<input class="input" name="phone" placeholder="0772 000 000">`)}
           ${field("Organisation type", `<select class="select" name="type"><option>Company</option><option>NGO</option><option>Individual</option></select>`, "Changes how we follow up.")}
           ${field("How did you hear about FiLD?", `<select class="select" name="heard"><option>Instagram</option><option>TikTok</option><option>X</option><option>LinkedIn</option><option>Referral</option><option>Podcast</option><option>Other</option></select>`)}
           <div class="full">
-            ${field("Which pillars does this touch?", `<div class="check-grid">
-              ${[["Fi", "Finance"], ["L", "Lifestyle"], ["D", "Digital"]].map(([v, l]) => `<label class="chk" data-pillar="${v}"><input type="checkbox" name="pillar" value="${v}"><span class="c-name">${l}</span></label>`).join("")}
-            </div>`)}
+            ${field("What are you interested in?", `<div class="check-grid" id="pillarPick">
+              ${PILLARS.map(p => `<label class="chk pillar-chk"><input type="checkbox" name="pillar" value="${p.key}" onchange="refreshFormServices()"><span class="c-name">${p.key}</span></label>`).join("")}
+            </div>`, "Pick as many as you need. The list below changes to match.")}
           </div>
           <div class="full">
             ${field("Services of interest", `<div class="check-grid" id="svcGrid">
-              ${SERVICES_ALL.map(s => {
-                const rc = S.rateCard.find(r => r.item === s) || ADDONS.find(a => a.item === s) || PACKAGES.find(p => p.id === s);
-                const rate = rc?.rate || rc?.price || 0;
-                return `<label class="chk" data-svc="${esc(s)}"><input type="checkbox" name="service" value="${esc(s)}"><span class="c-name">${esc(s)}</span><span class="c-amt">${rate ? K(rate) : "quote"}</span></label>`;
-              }).join("")}
+              <div style="color:var(--muted);font-size:13px;padding:6px 0">Choose a team above and its services appear here.</div>
             </div>`, "Tick what you're considering — you're not committing to any of it yet.")}
           </div>
           ${field("Project goal, in one sentence", `<input class="input" name="goal" required placeholder="What should be true when this works?">`)}
           ${field("Timeline", `<select class="select" name="timeline"><option>As soon as possible</option><option>Start within 3 weeks</option><option>Next month</option><option>This quarter</option><option>Just exploring</option></select>`)}
-          ${field("Budget range", `<select class="select" name="budget"><option>Under 1M</option><option>1M – 2M / month</option><option selected>2M – 3.5M / month</option><option>3.5M – 5M / month</option><option>5M+ / month</option><option>One-off project</option></select>`)}
+          ${field("Budget range", `<select class="select" name="budget"><option>Under 1M UGX</option><option>1M – 2M UGX / month</option><option selected>2M – 3.5M UGX / month</option><option>3.5M – 5M UGX / month</option><option>5M+ UGX / month</option><option>One-off project</option></select>`)}
           <div class="full">
             ${field("Anything else we should know?", `<textarea class="textarea" name="notes" placeholder="Existing brand assets, platforms you're on, work you've already tried…"></textarea>`)}
           </div>
@@ -1337,6 +1722,7 @@ function viewRequest() {
         </div>
         <div class="quote-sum" id="quoteSum"></div>
         <div class="fine">Retainer lines are monthly. One-off items are counted once. Final scope and price are confirmed in your proposal.</div>
+        <div id="quoteCur">${conversionNote()}</div>
         <div id="quotePillars" style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap"></div>
       </aside>
     </div>
@@ -1383,7 +1769,7 @@ function updateQuote() {
   const box = $("#quoteLines");
   if (box) {
     box.innerHTML = lines.length
-      ? lines.map(l => `<div class="quote-row"><span>${esc(l.s)}${l.monthly ? ` <span style="color:var(--muted)">/mo</span>` : ` <span style="color:var(--muted)">one-off</span>`}</span><b class="num">${money0(l.rate)}</b></div>`).join("")
+      ? lines.map(l => `<div class="quote-row"><span>${esc(l.s)}${l.monthly ? ` <span style="color:var(--muted)">/mo · ${esc(curCode())}</span>` : ` <span style="color:var(--muted)">one-off</span>`}</span><b class="num">${money0(l.rate)}</b></div>`).join("")
       : `<div style="color:var(--muted);font-size:13px;padding:14px 0">Nothing selected yet. Tick a service to see the numbers.</div>`;
   }
   const t = $("#quoteTotal"); if (t) t.textContent = money(monthly);
@@ -1428,7 +1814,10 @@ async function submitRequest(e) {
   const req = {
     id: "REQ-" + new Date().getFullYear() + "-" + String(S.requests.length + 15).padStart(3, "0"),
     org: get("org"), person: get("person"), email: get("email"), phone: get("phone"),
-    type: get("type"), pillars: RQ.pillars, services: RQ.services, goal: get("goal"),
+    type: get("type"),
+    pillars: [...f.querySelectorAll('input[name="pillar"]:checked')].map(x => PILLAR_CODE[x.value] || x.value),
+    services: RQ.services, goal: get("goal"),
+    budgetFlex: get("budgetNote"),
     timeline: get("timeline"), budget: get("budget"), heard: get("heard"), notes: get("notes"),
     status: "New", created: iso(new Date()),
     onboarding: RQ.services.some(x => PACKAGES.some(p => p.id === x)) && RQ.returning !== true,
@@ -1529,7 +1918,7 @@ function viewSignin() {
       </button>
       <div class="divider">or</div>
       <form onsubmit="signInEmail(event)">
-        ${field("Email on file", `<input class="input" name="email" type="email" required placeholder="you@company.com">`)}
+        ${field("Email on file", `<input class="input" name="email" type="email" required placeholder="you@example.com">`)}
         <div style="height:12px"></div>
         <button class="btn btn-dark" style="width:100%" type="submit">Continue with email</button>
       </form>
@@ -1594,9 +1983,48 @@ function signOut() {
 }
 
 /* ================= CLIENT PORTAL ================= */
+
+/* What the client's advertising money actually did. Only paid posts appear, so a
+   client never has to dig through their organic content to find it. */
+function clientAdsPanel() {
+  const mine = (S.posts || []).filter(p => String(p.clientId) === String(myId()) && p.paid);
+  if (!mine.length) {
+    return `<div class="card"><div class="empty"><b>No paid campaigns yet</b>When we run advertising for you, every shilling and its result shows up here.</div></div>`;
+  }
+  const spend   = mine.reduce((a, p) => a + Number(p.spend || 0), 0);
+  const reach   = mine.reduce((a, p) => a + Number(p.reach || 0), 0);
+  const clicks  = mine.reduce((a, p) => a + Number(p.clicks || 0), 0);
+  const results = mine.reduce((a, p) => a + Number(p.results || 0), 0);
+  const running = mine.filter(p => p.adStatus === "running").length;
+  return `
+  <div class="kpis" style="margin-bottom:18px">
+    ${kpi("Spend", money0(spend), "across " + mine.length + " promoted post" + (mine.length === 1 ? "" : "s"), "accent")}
+    ${kpi("Reach", num(reach), "people who saw it")}
+    ${kpi("Clicks", num(clicks), "visits from the ad")}
+    ${kpi("Results", num(results), "what you actually asked for")}
+  </div>
+  <div class="tbl-wrap">
+    <div class="tbl-head"><div><h3>Campaigns</h3><div class="sub">${running} running now · updated by FiLD</div></div></div>
+    <div class="scroll"><table class="tbl"><thead><tr>
+      <th>Campaign</th><th>Platform</th><th class="r">Spend</th><th class="r">Reach</th><th class="r">Clicks</th><th class="r">Results</th><th>Status</th><th></th>
+    </tr></thead><tbody>
+      ${mine.map(p => `<tr>
+        <td><b>${esc(p.campaign || p.title)}</b>${p.adNotes ? `<div style="font-size:11.5px;color:var(--muted)">${esc(p.adNotes)}</div>` : ""}</td>
+        <td>${esc(p.platform)}</td>
+        <td class="r">${money0(p.spend)}</td>
+        <td class="r">${num(p.reach)}</td>
+        <td class="r">${num(p.clicks)}</td>
+        <td class="r"><b>${num(p.results)}</b>${p.resultLabel ? `<div style="font-size:11px;color:var(--muted)">${esc(p.resultLabel)}</div>` : ""}</td>
+        <td><span class="st ${p.adStatus === "running" ? "st-paid" : "st-unpaid"}">${esc(p.adStatus || "—")}</span></td>
+        <td class="r">${p.url ? `<a class="btn btn-xs btn-ghost" href="${esc(p.url)}" target="_blank" rel="noopener">See post</a>` : ""}</td>
+      </tr>`).join("")}
+    </tbody></table></div>
+  </div>`;
+}
+
 const CLIENT_TABS = [
   ["overview", "Overview"], ["invoices", "Invoices"], ["spend", "Monthly spend"],
-  ["performance", "Performance"], ["posts", "Our posts"]
+  ["performance", "Performance"], ["posts", "Our posts"], ["ads", "Ad campaigns"]
 ];
 function viewPortal() {
   const c = clientById(myId());
@@ -1620,7 +2048,7 @@ function viewPortal() {
         <div class="side-sep"></div>
         <button onclick="go('request')">New request</button>
       </aside>
-      <main>${({ overview: portalOverview, invoices: portalInvoices, spend: portalSpend, performance: portalPerformance, posts: portalPosts }[tab] || portalOverview)()}</main>
+      <main>${({ overview: portalOverview, invoices: portalInvoices, spend: portalSpend, performance: portalPerformance, posts: portalPosts, ads: clientAdsPanel }[tab] || portalOverview)()}</main>
     </div></div></div>
   </div>`;
 }
@@ -2317,7 +2745,7 @@ function copyReminder(idx) {
 }
 
 /* ---------- admin: pipeline ---------- */
-const REQ_FLOW = ["New", "In review", "Proposal sent", "Won", "Declined"];
+const REQ_FLOW = ["New", "In review", "Proposal sent", "Won", "Declined", "Void"];
 function adminPipeline() {
   const reqs = sortBy(S.requests, "created");
   const byStatus = s => reqs.filter(r => r.status === s);
@@ -2352,6 +2780,7 @@ function adminPipeline() {
             <button class="btn btn-xs btn-ghost" onclick="requestDrawer('${esc(r.id)}')">Open</button>
             ${status !== "Won" ? `<button class="btn btn-xs btn-ghost" onclick="advanceRequest('${esc(r.id)}')">Move to ${esc(REQ_FLOW[Math.min(REQ_FLOW.indexOf(status) + 1, 3)])}</button>` : ""}
             ${status === "Won" ? `<button class="btn btn-xs btn-primary" onclick="clientDrawer('${esc(r.id)}')">Create client</button>` : ""}
+            <button class="btn btn-xs btn-ghost" style="color:#A33" onclick="voidRequest('${esc(r.id)}')">Void</button>
             <a class="btn btn-xs btn-ghost" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your FiLD request " + r.id)}">Email</a>
           </div>
         </div>`).join("")}
@@ -2393,9 +2822,38 @@ function requestDrawer(id) {
     </div></div></div>`;
   render();
 }
+
+/* Void an enquiry. It stays in the database for the record, but drops out of the
+   pipeline and stops counting toward pipeline value. */
+function voidRequest(id) {
+  const r = S.requests.find(x => x.id === id); if (!r) return;
+  R.drawer = `<div class="overlay" onclick="if(event.target===this)closeDrawer()"><div class="drawer">
+    <div class="drawer-head"><div><div class="eyebrow" style="margin-bottom:2px">Enquiry ${esc(r.id)}</div><h3>Void this request?</h3></div><button class="close-x" onclick="closeDrawer()">×</button></div>
+    <div class="drawer-body">
+      <p style="color:var(--body);font-size:14px">${esc(r.org)} will be marked <b>Void</b> and leave the pipeline. The record is kept, so you can still see it under "Voided" and reopen it if this was a mistake.</p>
+      <form onsubmit="doVoid(event,'${esc(r.id)}')" class="form-grid" style="margin-top:16px">
+        <div class="full">${field("Why? (optional)", `<input class="input" name="reason" placeholder="Duplicate, spam, out of scope…">`, "Kept in the log, not shown to the client.")}</div>
+        <div class="full" style="display:flex;gap:10px"><button class="btn btn-primary" type="submit" style="background:#A33">Void enquiry</button>
+          <button class="btn btn-ghost" type="button" onclick="closeDrawer()">Keep it</button></div>
+      </form>
+    </div></div></div>`;
+  render();
+}
+function doVoid(e, id) {
+  e.preventDefault();
+  const reason = (e.target.reason.value || "").trim();
+  const r = S.requests.find(x => x.id === id); if (!r) return;
+  r.status = "Void";
+  if (reason) r.notes = (r.notes ? r.notes + "\n" : "") + "Voided: " + reason;
+  saveLocal(); api("voidRequest", { reference: id, reason: reason || null });
+  closeDrawer(); render();
+  toast("Voided", id + " has left the pipeline.", "ok");
+}
+
 function advanceRequest(id) {
   const r = S.requests.find(x => x.id === id); if (!r) return;
   const i = REQ_FLOW.indexOf(r.status);
+  if (r.status === "Void") { toast("That enquiry is void", "Reopen it first if this was a mistake.", "warn"); return; }
   r.status = REQ_FLOW[Math.min(i + 1, 3)];
   saveLocal(); api("updateRequest", r); closeDrawer();
   toast("Moved", r.org + " → " + r.status, "ok");
@@ -2649,6 +3107,25 @@ function postDrawer(idx) {
       ${field("Views", `<input class="input" type="number" name="views" value="${p.views}">`)}
       ${field("Likes", `<input class="input" type="number" name="likes" value="${p.likes}">`)}
       ${field("Comments", `<input class="input" type="number" name="comments" value="${p.comments}">`)}
+      <div class="full" style="border-top:1px solid var(--line);padding-top:14px;margin-top:4px">
+        <label style="display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600">
+          <input type="checkbox" name="paid" ${p.paid ? "checked" : ""} onchange="document.getElementById('adFields').style.display=this.checked?'block':'none'">
+          This post was a paid promotion
+        </label>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px">Fill this in and the client sees exactly what their ad money did.</div>
+      </div>
+      <div class="full" id="adFields" style="display:${p.paid ? "block" : "none"}">
+        <div class="form-grid">
+          ${field("Campaign name", `<input class="input" name="campaign" value="${esc(p.campaign || "")}" placeholder="Festive push, Launch week…">`)}
+          ${field("Status", `<select class="select" name="adStatus">${["running","paused","finished"].map(x => `<option ${p.adStatus === x ? "selected" : ""}>${x}</option>`).join("")}</select>`)}
+          ${field("Spend (UGX)", `<input class="input" type="number" step="1" name="spend" value="${p.spend || 0}">`)}
+          ${field("Reach", `<input class="input" type="number" name="reach" value="${p.reach || 0}">`)}
+          ${field("Clicks", `<input class="input" type="number" name="clicks" value="${p.clicks || 0}">`)}
+          ${field("Results", `<input class="input" type="number" name="results" value="${p.results || 0}">`)}
+          ${field("Results are…", `<input class="input" name="resultLabel" value="${esc(p.resultLabel || "")}" placeholder="enquiries, sales, messages">`)}
+          <div class="full">${field("Note for the client", `<input class="input" name="adNotes" value="${esc(p.adNotes || "")}" placeholder="Running until 20 Dec, best performing on TikTok">`)}</div>
+        </div>
+      </div>
       <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Save post</button>
         <button class="btn btn-ghost" type="button" onclick="closeDrawer()">Cancel</button></div>
     </form></div></div></div>`;
@@ -2657,7 +3134,11 @@ function postDrawer(idx) {
 function savePost(e, idx) {
   e.preventDefault();
   const f = e.target;
-  const p = { clientId: f.clientId.value, platform: f.platform.value, title: f.title.value, url: f.url.value, date: f.date.value, pillar: f.pillar.value, views: Number(f.views.value || 0), likes: Number(f.likes.value || 0), comments: Number(f.comments.value || 0) };
+  const p = { clientId: f.clientId.value, platform: f.platform.value, title: f.title.value, url: f.url.value, date: f.date.value, pillar: f.pillar.value, views: Number(f.views.value || 0), likes: Number(f.likes.value || 0), comments: Number(f.comments.value || 0),
+    paid: !!(f.paid && f.paid.checked), campaign: f.campaign ? f.campaign.value : "", adStatus: f.adStatus ? f.adStatus.value : "",
+    spend: f.spend ? Number(f.spend.value || 0) : 0, reach: f.reach ? Number(f.reach.value || 0) : 0,
+    clicks: f.clicks ? Number(f.clicks.value || 0) : 0, results: f.results ? Number(f.results.value || 0) : 0,
+    resultLabel: f.resultLabel ? f.resultLabel.value : "", adNotes: f.adNotes ? f.adNotes.value : "" };
   if (idx == null) S.posts.push(p); else S.posts[idx] = p;
   saveLocal(); api("savePost", p); closeDrawer();
   toast("Post logged", p.platform + " link is live in the client portal.", "ok");
@@ -2719,7 +3200,10 @@ function bindGlobal() {
     });
   });
 }
-function bindPortal() {}
+function bindPortal() {
+  // the request page rebuilds its service list from the ticked pillars
+  if (R.page === "request") setTimeout(refreshFormServices, 0);
+}
 function bindAdmin() {}
 function init() {
   loadLocal();
@@ -2736,6 +3220,10 @@ function init() {
     history.replaceState(null, "", location.pathname + location.search + "#portal");
   }
 
+  // currency: remembered choice, else guessed from the browser's locale
+  try { S.currency = localStorage.getItem("fild.currency") || guessCurrency(); } catch (e) { S.currency = guessCurrency(); }
+  loadRates();
+
   const h = (location.hash || "").replace("#", "");
   if (ROUTES.includes(h)) R.page = h; else R.page = "home";
   if (R.page === "portal" && S.session?.role === "client") R.tab = R.tab || "overview";
@@ -2751,5 +3239,5 @@ function init() {
 document.addEventListener("DOMContentLoaded", init);
 window.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (R.drawer) closeDrawer(); else if (R.menu) closeMenu(); });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a632d3b73ac2497d',t:'MTc5NjEzNTgxNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a632d3b73ac2497d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
